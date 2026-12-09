@@ -80,7 +80,7 @@ dependencies {
     include "io.opentelemetry:opentelemetry-context:${otelApiVersion}"
 
     // compileOnly "me.lucko:spark-api:0.1-SNAPSHOT"
-    compileOnly "maven.modrinth:spark:1.10.187-fabric"
+    compileOnly "maven.modrinth:spark:1.10.201-fabric"
 
     // Only needed during development
 
