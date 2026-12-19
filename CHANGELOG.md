@@ -1,6 +1,7 @@
 # 3.0.0
 * New metrics
   * `players_ping` - Ping (in ms) per player
+  * `loaded_item_entities` - Loaded item entities (with type)
 * Various minor optimizations
 
 # 2.3.0
