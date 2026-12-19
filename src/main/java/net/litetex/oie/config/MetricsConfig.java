@@ -44,10 +44,12 @@ public record MetricsConfig(
 	Set<String> disabled,
 	/*
 	 * Determines if the player Details Samplers are enabled
-	 *
-	 * @see net.litetex.oie.metric.provider.builtin.player_detail.BuiltInPlayerDetailSamplerProvider
 	 */
-	boolean enablePlayerDetailsSamplers
+	boolean enablePlayerDetailsSamplers,
+	/*
+	 * Determines if the event samplers should be enabled
+	 */
+	boolean enableEventSamplers
 )
 {
 	public static final Set<String> DEFAULT_DISABLED = ConcurrentHashMap.newKeySet();
@@ -63,7 +65,8 @@ public record MetricsConfig(
 			Set.copyOf(lowLevelConfig.getStringList(PREFIX + "enabled-only")),
 			Set.copyOf(lowLevelConfig.getStringList(PREFIX + "enabled-additionally")),
 			Set.copyOf(lowLevelConfig.getStringList(PREFIX + "disabled")),
-			lowLevelConfig.getBoolean(PREFIX + "enable-player-details-samplers", true)
+			lowLevelConfig.getBoolean(PREFIX + "enable-player-details-samplers", true),
+			lowLevelConfig.getBoolean(PREFIX + "enable-event-samplers", true)
 		);
 	}
 }

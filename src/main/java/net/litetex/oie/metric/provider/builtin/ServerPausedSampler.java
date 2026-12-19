@@ -3,6 +3,7 @@ package net.litetex.oie.metric.provider.builtin;
 import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.metrics.ObservableLongMeasurement;
 import net.litetex.oie.metric.provider.AbstractMetricSampler;
+import net.litetex.oie.metric.provider.BaseMetricSampler;
 import net.minecraft.server.MinecraftServer;
 
 
@@ -14,7 +15,7 @@ public class ServerPausedSampler extends AbstractMetricSampler<ObservableLongMea
 	
 	public ServerPausedSampler()
 	{
-		super("server_paused", AbstractMetricSampler::longGauge);
+		super("server_paused", BaseMetricSampler::longGauge);
 	}
 	
 	@Override

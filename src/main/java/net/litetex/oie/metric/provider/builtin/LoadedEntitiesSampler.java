@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import io.opentelemetry.api.common.Attributes;
+import net.litetex.oie.metric.CommonAttributeKeys;
 import net.litetex.oie.metric.measurement.TypedObservableLongMeasurement;
 import net.litetex.oie.metric.provider.CachedMetricSampler;
 import net.litetex.oie.metric.provider.PausableNullSettingMetricSampler;
@@ -38,7 +39,7 @@ public class LoadedEntitiesSampler extends PausableNullSettingMetricSampler<Long
 					.stream()
 					.map(e -> Map.entry(
 						Attributes.builder()
-							.put("world", formattedWorldName)
+							.put(CommonAttributeKeys.WORLD, formattedWorldName)
 							.put("group", e.getKey().getCategory().getName())
 							.put(
 								"type",

@@ -1,5 +1,7 @@
 package net.litetex.oie.mixin;
 
+import java.util.Locale;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -41,7 +43,7 @@ public abstract class ServerHandshakeNetworkHandlerMixin
 				1,
 				Attributes.of(
 					INTENT,
-					packet.intention().name().toLowerCase()));
+					packet.intention().name().toLowerCase(Locale.ROOT)));
 		}
 	}
 }
