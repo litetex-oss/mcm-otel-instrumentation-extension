@@ -2,6 +2,7 @@ package net.litetex.oie.metric.provider.builtin.events;
 
 import java.util.Set;
 
+import net.fabricmc.loader.api.FabricLoader;
 import net.litetex.oie.OIE;
 import net.litetex.oie.metric.provider.MetricSampler;
 import net.litetex.oie.metric.provider.SamplerProvider;
@@ -13,7 +14,8 @@ public class BuiltinEventSamplerProvider implements SamplerProvider
 	@Override
 	public boolean applicable(final MinecraftServer server)
 	{
-		return OIE.instance().config().metrics().enableEventSamplers();
+		return FabricLoader.getInstance().isModLoaded("fabric-api")
+			&& OIE.instance().config().metrics().enableEventSamplers();
 	}
 	
 	@Override

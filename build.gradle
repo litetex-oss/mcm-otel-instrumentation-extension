@@ -83,7 +83,7 @@ dependencies {
     compileOnly "maven.modrinth:spark:1.10.201-fabric"
 
     // Required for streamlined chunk events
-    implementation(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_api_version))
+    compileOnly(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_api_version))
 
     // Only needed during development
     localRuntime "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
@@ -101,7 +101,8 @@ processResources {
                 "license_spdx_id": project.mod_license_spdx_id,
                 // split on '-' to correctly target versions on non-releases (Snapshots, Prereleases, RC, etc)
                 "minecraft_version": project.minecraft_version.split('-')[0],
-                "loader_version": project.loader_version
+                "loader_version": project.loader_version,
+                "fabric_api_version": project.fabric_api_version
     }
 }
 
@@ -222,7 +223,7 @@ modrinth {
                 : System.getenv("MODRINTH_CHANGELOG_TEXT")
     }
     dependencies {
-        required.project 'fabric-api'
+        optional.project 'fabric-api'
         optional.project 'spark'
     }
 }
