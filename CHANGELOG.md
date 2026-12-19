@@ -1,7 +1,13 @@
 # 3.0.0
 * New metrics
-  * `players_ping` - Ping (in ms) per player
+  * `players_latency` - Latency Ping (in ms) per player
   * `loaded_item_entities` - Loaded item entities (with type)
+  * Event based
+    * `event_chunk_load_total` - Incremented when a chunk is loaded
+    * `event_chunk_unload_total` - Incremented when a chunk is unloaded
+    * `event_chunk_full_chunk_status_change_total` - Incremented when a chunk changes it's full chunk status (e.g. `LAZY` → `BORDER`)
+    * `event_entity_load_total` - Incremented when an entity is loaded
+    * `event_entity_unload_total` - Incremented when an entity is unloaded
 * Various minor optimizations
 
 # 2.3.0

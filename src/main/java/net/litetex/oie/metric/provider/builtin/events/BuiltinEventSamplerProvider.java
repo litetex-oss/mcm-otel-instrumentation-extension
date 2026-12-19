@@ -22,7 +22,9 @@ public class BuiltinEventSamplerProvider implements SamplerProvider
 		return Set.of(
 			new ChunkEventStatusChangeSampler(),
 			new ChunkEventLoadSampler(),
-			new ChunkEventUnloadSampler()
+			new ChunkEventUnloadSampler(),
+			new EntityEventLoadSampler(),
+			new EntityEventUnloadSampler()
 		);
 	}
 }

@@ -8,6 +8,6 @@ public abstract class EventLongCounterMetricSampler extends EventMetricSampler<L
 {
 	protected EventLongCounterMetricSampler(final String name)
 	{
-		super(name, (m, n) -> OIE.instance().metricsCreator().createLongCounter(n));
+		super(name, (_, n) -> OIE.instance().metricsCreator().createLongCounter(n));
 	}
 }
