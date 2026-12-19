@@ -8,6 +8,8 @@
     * `event_chunk_full_chunk_status_change_total` - Incremented when a chunk changes it's full chunk status (e.g. `LAZY` → `BORDER`)
     * `event_entity_load_total` - Incremented when an entity is loaded
     * `event_entity_unload_total` - Incremented when an entity is unloaded
+* Reworked dashboard
+  * Now uses tabs
 * Various minor optimizations
 
 # 2.3.0
