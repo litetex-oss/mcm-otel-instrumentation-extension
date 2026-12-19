@@ -9,11 +9,11 @@ import net.litetex.oie.metric.provider.CachedMetricSampler;
 import net.litetex.oie.metric.provider.PausableNullSettingMetricSampler;
 
 
-public class PlayersPingSampler extends PausableNullSettingMetricSampler<Long, TypedObservableLongMeasurement>
+public class PlayersLatencySampler extends PausableNullSettingMetricSampler<Long, TypedObservableLongMeasurement>
 {
-	public PlayersPingSampler()
+	public PlayersLatencySampler()
 	{
-		super("players_ping", CachedMetricSampler::typedLongGauge, -1L);
+		super("players_latency", CachedMetricSampler::typedLongGauge, -1L);
 	}
 	
 	@Override
