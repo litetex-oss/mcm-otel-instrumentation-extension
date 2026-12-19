@@ -45,15 +45,6 @@ public abstract class CachedMetricSampler<T extends Number, M extends TypedObser
 			.buildWithCallback(m -> c.accept(new TypedObservableLongMeasurement(m)));
 	}
 	
-	protected static AutoCloseable typedLongCounter(
-		final Meter meter,
-		final String name,
-		final Consumer<TypedObservableLongMeasurement> c)
-	{
-		return meter.counterBuilder(buildMetricName(name))
-			.buildWithCallback(m -> c.accept(new TypedObservableLongMeasurement(m)));
-	}
-	
 	protected abstract boolean shouldSample();
 	
 	@Override

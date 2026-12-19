@@ -82,11 +82,13 @@ dependencies {
     // compileOnly "me.lucko:spark-api:0.1-SNAPSHOT"
     compileOnly "maven.modrinth:spark:1.10.201-fabric"
 
-    // Only needed during development
+    // Required for streamlined chunk events
+    implementation(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_api_version))
 
+    // Only needed during development
+    localRuntime "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     // Remove comments to test with spark
 //    localRuntime "maven.modrinth:spark:1.10.138-fabric"
-//    localRuntime "net.fabricmc.fabric-api:fabric-api:0.126.1+1.21.6"
 //    localRuntime "me.lucko:fabric-permissions-api:0.3.3"
 }
 
@@ -220,6 +222,7 @@ modrinth {
                 : System.getenv("MODRINTH_CHANGELOG_TEXT")
     }
     dependencies {
+        required.project 'fabric-api'
         optional.project 'spark'
     }
 }

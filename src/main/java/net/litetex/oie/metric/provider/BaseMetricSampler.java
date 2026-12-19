@@ -41,14 +41,7 @@ public abstract class BaseMetricSampler implements MetricSampler
 		return meter.gaugeBuilder(buildMetricName(name)).ofLongs().buildWithCallback(c);
 	}
 	
-	protected static AutoCloseable longCounter(
-		final Meter meter,
-		final String name,
-		final Consumer<ObservableLongMeasurement> c)
-	{
-		return meter.counterBuilder(buildMetricName(name)).buildWithCallback(c);
-	}
-	
+	// NOTE: Counters require suffix!
 	protected static String buildMetricName(final String name)
 	{
 		return OIE.instance().config().metrics().prefix() + name;
