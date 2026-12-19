@@ -1,3 +1,8 @@
+# 3.0.0
+* New metrics
+  * `players_ping` - Ping (in ms) per player
+* Various minor optimizations
+
 # 2.3.0
 * Updated to 26.4
 
