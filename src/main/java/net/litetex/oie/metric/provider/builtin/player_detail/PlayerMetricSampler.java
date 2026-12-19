@@ -7,11 +7,8 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.function.TriFunction;
 
-import com.mojang.authlib.GameProfile;
-
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.Meter;
-import net.litetex.oie.metric.CommonAttributeKeys;
 import net.litetex.oie.metric.measurement.TypedObservableMeasurement;
 import net.litetex.oie.metric.provider.PausableMetricSampler;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,14 +36,7 @@ public abstract class PlayerMetricSampler<T extends Number, M extends TypedObser
 			.collect(Collectors.toMap(
 				p -> this.playerAttributeCache.computeIfAbsent(
 					p,
-					player -> {
-						final GameProfile profile = player.getGameProfile();
-						
-						return Attributes.builder()
-							.put(CommonAttributeKeys.NAME, profile.name())
-							.put(CommonAttributeKeys.UUID, profile.id().toString())
-							.build();
-					}),
+					player -> GameProfileAttributesCache.get(player.getGameProfile())),
 				this::getValueForPlayer));
 	}
 }

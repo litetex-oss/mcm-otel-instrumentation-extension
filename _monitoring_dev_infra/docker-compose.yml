@@ -26,7 +26,7 @@ services:
       - 3000:3000
 
   otelc:
-    image: otel/opentelemetry-collector-contrib:0.166.0
+    image: litetex/otelc-slim:0.166
     restart: unless-stopped
     command: "--config=/config/otelc/config.yml"
     networks:
@@ -70,7 +70,7 @@ services:
           memory: 600M
 
   tempo:
-    image: grafana/tempo:2.10.10
+    image: grafana/tempo:2.10.11
     restart: unless-stopped
     user: 0:0
     command: "-target=scalable-single-binary -config.file=/etc/tempo.yml"

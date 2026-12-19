@@ -4,6 +4,7 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.ObservableLongMeasurement;
 import net.litetex.oie.metric.CommonAttributeKeys;
 import net.litetex.oie.metric.provider.AbstractMetricSampler;
+import net.litetex.oie.metric.provider.BaseMetricSampler;
 import net.minecraft.server.level.ServerLevel;
 
 
@@ -11,7 +12,7 @@ public class LoadedChunksSampler extends AbstractMetricSampler<ObservableLongMea
 {
 	public LoadedChunksSampler()
 	{
-		super("loaded_chunks", AbstractMetricSampler::longGauge);
+		super("loaded_chunks", BaseMetricSampler::longGauge);
 	}
 	
 	@Override

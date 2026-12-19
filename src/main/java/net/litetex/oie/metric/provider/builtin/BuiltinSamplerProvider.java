@@ -13,8 +13,9 @@ public class BuiltinSamplerProvider implements SamplerProvider
 	{
 		return Set.of(
 			new AverageTickTimeSampler(),
-			new LoadedEntitiesSampler(),
 			new LoadedChunksSampler(),
+			new LoadedEntitiesSampler(),
+			new LoadedItemEntitiesSampler(),
 			new NetworkConnectionsAvgPacketsReceivedSampler(),
 			new NetworkConnectionsAvgPacketsSentSampler(),
 			new NetworkConnectionsSampler(),

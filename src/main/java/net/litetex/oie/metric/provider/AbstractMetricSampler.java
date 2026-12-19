@@ -3,22 +3,14 @@ package net.litetex.oie.metric.provider;
 import java.util.function.Consumer;
 
 import org.apache.commons.lang3.function.TriFunction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import io.opentelemetry.api.metrics.Meter;
-import io.opentelemetry.api.metrics.ObservableDoubleMeasurement;
-import io.opentelemetry.api.metrics.ObservableLongMeasurement;
 import io.opentelemetry.api.metrics.ObservableMeasurement;
-import net.litetex.oie.OIE;
 import net.minecraft.server.MinecraftServer;
 
 
-public abstract class AbstractMetricSampler<M extends ObservableMeasurement> implements MetricSampler
+public abstract class AbstractMetricSampler<M extends ObservableMeasurement> extends BaseMetricSampler
 {
-	protected final boolean isDebug;
-	protected final Logger logger;
-	protected final String name;
 	protected final TriFunction<Meter, String, Consumer<M>, AutoCloseable> buildWithCallback;
 	
 	protected AutoCloseable observable;
@@ -28,50 +20,8 @@ public abstract class AbstractMetricSampler<M extends ObservableMeasurement> imp
 		final String name,
 		final TriFunction<Meter, String, Consumer<M>, AutoCloseable> buildWithCallback)
 	{
-		this.logger = LoggerFactory.getLogger(this.getClass());
-		this.isDebug = this.logger.isDebugEnabled();
-		this.name = name;
+		super(name);
 		this.buildWithCallback = buildWithCallback;
-	}
-	
-	protected static AutoCloseable doubleGauge(
-		final Meter meter,
-		final String name,
-		final Consumer<ObservableDoubleMeasurement> c)
-	{
-		return meter.gaugeBuilder(buildMetricName(name)).buildWithCallback(c);
-	}
-	
-	protected static AutoCloseable longGauge(
-		final Meter meter,
-		final String name,
-		final Consumer<ObservableLongMeasurement> c)
-	{
-		return meter.gaugeBuilder(buildMetricName(name)).ofLongs().buildWithCallback(c);
-	}
-	
-	protected static AutoCloseable longCounter(
-		final Meter meter,
-		final String name,
-		final Consumer<ObservableLongMeasurement> c)
-	{
-		return meter.counterBuilder(buildMetricName(name)).buildWithCallback(c);
-	}
-	
-	protected static String buildMetricName(final String name)
-	{
-		return OIE.instance().config().metrics().prefix() + name;
-	}
-	
-	protected OIE oie()
-	{
-		return OIE.instance();
-	}
-	
-	@Override
-	public String name()
-	{
-		return this.name;
 	}
 	
 	@Override

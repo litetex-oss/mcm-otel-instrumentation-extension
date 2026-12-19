@@ -4,6 +4,7 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.ObservableDoubleMeasurement;
 import net.litetex.oie.metric.CommonAttributeKeys;
 import net.litetex.oie.metric.provider.AbstractMetricSampler;
+import net.litetex.oie.metric.provider.BaseMetricSampler;
 import net.minecraft.network.Connection;
 
 
@@ -11,7 +12,7 @@ public class NetworkConnectionsAvgPacketsSentSampler extends AbstractMetricSampl
 {
 	public NetworkConnectionsAvgPacketsSentSampler()
 	{
-		super("network_connections_packets_sent", AbstractMetricSampler::doubleGauge);
+		super("network_connections_packets_sent", BaseMetricSampler::doubleGauge);
 	}
 	
 	@Override
