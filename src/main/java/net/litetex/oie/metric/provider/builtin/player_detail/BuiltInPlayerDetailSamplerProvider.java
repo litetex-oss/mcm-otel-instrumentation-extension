@@ -21,6 +21,7 @@ public class BuiltInPlayerDetailSamplerProvider implements SamplerProvider
 	{
 		return Set.of(
 			new PlayersOnlineSampler(),
+			new PlayersPingSampler(),
 			new PlayersTotalXPSampler(),
 			new PlayersXPLevelSampler()
 		);
