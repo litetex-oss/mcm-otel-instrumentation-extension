@@ -1,3 +1,6 @@
+# 3.0.1
+* Fix error detection when no real opentelemetry implementation was loaded
+
 # 3.0.0
 * New metrics
   * `players_latency` - Latency Ping (in ms) per player

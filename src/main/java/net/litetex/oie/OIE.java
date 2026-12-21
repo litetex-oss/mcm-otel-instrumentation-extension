@@ -67,6 +67,7 @@ public class OIE
 			case "io.opentelemetry.api.DefaultOpenTelemetry":
 				LOG.error("Failed to detect presence of OpenTelemetry Agent!");
 				break;
+			case "io.opentelemetry.javaagent.instrumentation.opentelemetryapi.v1_0.ApplicationOpenTelemetry":
 			case "io.opentelemetry.javaagent.instrumentation.opentelemetryapi.ApplicationOpenTelemetry":
 				LOG.error("OpenTelemetry Agent failed to properly hook API (it's using outdated v1)!");
 				LOG.warn("You can work around this problem by either:");
