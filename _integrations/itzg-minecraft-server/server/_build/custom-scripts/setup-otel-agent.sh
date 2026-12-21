@@ -3,6 +3,7 @@
 set -e
 
 : "${USE_AGENT_OTEL:=true}"
+: "${MAVEN_REPO_BASE_URL:="https://repo.maven.apache.org/maven2"}"
 
 if [[ "$USE_AGENT_OTEL" = true ]]; then
 
@@ -21,7 +22,7 @@ if [[ "$USE_AGENT_OTEL" = true ]]; then
 
     if (( time_since_last_check_in_sec > 600 )) || [[ "$AGENT_OTEL_SETUP_DISABLE_CACHE" == "1" ]] || [ ! -f $AGENT_OTEL_JAR ]; then
         # Download via Maven Central because GitHub cannot into IPv6
-        remote_version=$(curl -sL https://repo.maven.apache.org/maven2/io/opentelemetry/javaagent/opentelemetry-javaagent/maven-metadata.xml | grep -oP "(?<=<latest>)[^<]+" || echo "")
+        remote_version=$(curl -sL $MAVEN_REPO_BASE_URL/io/opentelemetry/javaagent/opentelemetry-javaagent/maven-metadata.xml | grep -oP "(?<=<latest>)[^<]+" || echo "")
         local_version_file="$AGENT_OTEL_DIR/current-version.txt"
         local_version=$(cat $local_version_file || echo "-")
 
@@ -32,7 +33,7 @@ if [[ "$USE_AGENT_OTEL" = true ]]; then
         elif [[ "$remote_version" != "$local_version" ]] || [ ! -f $AGENT_OTEL_JAR ]; then
             rm -f $AGENT_OTEL_JAR || true
 
-            download_url="https://repo.maven.apache.org/maven2/io/opentelemetry/javaagent/opentelemetry-javaagent/${remote_version}/opentelemetry-javaagent-${remote_version}.jar"
+            download_url="$MAVEN_REPO_BASE_URL/io/opentelemetry/javaagent/opentelemetry-javaagent/${remote_version}/opentelemetry-javaagent-${remote_version}.jar"
             echo "[OTEL Agent] Downloading new agent from $download_url"
             curl -fsL -o $AGENT_OTEL_JAR $download_url
             
