@@ -80,7 +80,7 @@ dependencies {
     include "io.opentelemetry:opentelemetry-context:${otelApiVersion}"
 
     // compileOnly "me.lucko:spark-api:0.1-SNAPSHOT"
-    compileOnly "maven.modrinth:spark:1.10.201-fabric"
+    compileOnly "maven.modrinth:spark:1.10.203-fabric"
 
     // Required for streamlined chunk events
     compileOnly(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_api_version))
